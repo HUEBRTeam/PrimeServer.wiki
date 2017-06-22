@@ -43,4 +43,42 @@ The decrypted packet (as you can confirm with packet_fuck) is :
     01 00 00 00 03 00 00 01 00 00 00 00 F7 00 00 00 39 66 32 38 35 37 65 38 33 66 32 66 65 63 37 64 30 62 62 34 66 38 38 66 32 32 66 31 34 37 35 37 00 00 00 00
     
 You can see the dumps in folder [packets/rawsample](https://github.com/HUEBRTeam/PrimeServer/tree/master/RE/Packets/RawSample)
-    
+
+## Game Flow
+
+This is a simplified view of the online game flow considering only the user logging in, playing three songs and quitting.
+
+1. Client connects to TCP Port 60000 of the server
+2. Client sends up [MachineInfo](https://github.com/HUEBRTeam/PrimeServer/tree/master/RE/Packets/Start) Packet (see MachineInfo flow)
+3. Client receives a confirmation packet with a MachineID and waits for a user to put the usb drive
+3. Builds up a [LoginPacket](https://github.com/HUEBRTeam/PrimeServer/blob/master/RE/Packets/Login/sodium_56_out_pkt.bin) with:
+   * `AccessCode` => The hexstring of the .bin file inside the usb drive.
+   * `MachineID` => The machine id that came on MachineInfo response
+   * `PlayerID` => **0** (side of the player)
+4. Sends to the server for login
+5. If it receives a [ProfileBusyPacket](https://github.com/HUEBRTeam/PrimeServer/blob/master/RE/Packets/Login/ProfileBlocked.bin), it means the profile is banned. Shows the banned message.
+6. If it receives a [ProfilePacket](https://github.com/HUEBRTeam/PrimeServer/blob/master/RE/Packets/Login/sodium_60_in_pkt.bin), it means the user is sucessfully logged in. Shows the user avatar.
+7. The user hits center to go to the selection screen, the client sends a EnterProfilePacket with:
+   * `ProfileID` => With the ProfileID field from ProfilePacket
+   * `MachineID` => With the MachineID field from MachineInfo Packet.
+8. The user selects a song and plays it.
+9. The user goes to the song scoreboard, the games creates a [ScoreBoardPacket](https://github.com/HUEBRTeam/PrimeServer/tree/master/RE/Packets/MusicScore) with:
+   * `Score` => Score of the song
+   * `EXP` => EXP earned on that song
+   * `PP` => PP Earned on that song
+   * `ProfileID` => ProfileID field from ProfilePacket
+   * `MachineID` => MachineID field from MachineInfo Packet
+   * `Other fields` => TODO
+10. Repeates for 1, 2 or 3 more songs
+11. The game sends a RequestLevelUpInfoPacket with:
+   * `ProfileID` => ProfileID field from ProfilePacket
+12. The server sends back a LevelUpInfoPacket with
+   * `Level` => The current level of the profile
+13. Game checks if the level received is different than stored, if so shows a level up. (Single, if you level up more than one level [ which doesn't happen on legit plays ] it will only increment one level in the game, but more in the server side).
+14. Game sends a ByePacket with
+  * `ProfileID` => With ProfileID Field from ProfilePacket
+15. Ends.
+
+## Machine Info Flow
+
+TODO
