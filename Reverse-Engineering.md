@@ -79,6 +79,8 @@ This is a simplified view of the online game flow considering only the user logg
   * `ProfileID` => With ProfileID Field from ProfilePacket
 15. Ends.
 
+PrimeDragon has a working code that increments the PP (yeah the server **doesn't sanity check anything**): https://github.com/HUEBRTeam/PrimeDragon/blob/master/bot.py
+
 ## Machine Info Flow
 
 TODO
