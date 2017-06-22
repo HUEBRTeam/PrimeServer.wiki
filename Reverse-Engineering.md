@@ -12,6 +12,13 @@
 *   [spublick](https://github.com/HUEBRTeam/PrimeServer/blob/master/RE/spublick) (Prime Network Public Key)
 *   [tool](https://github.com/HUEBRTeam/PrimeServer/tree/master/RE/tool)      (Packet Dumper Tools)
 
+## Prime Server Characteristics
+
+*   Server IP: **115.68.108.183**
+*   Server Name: **primedaemon.piugame.com**
+*   Server Port: **60000**
+*   Server Private Key: **Same as client**
+*   Server Public Key: **Same as client**
 
 ## How the RAW transfer stuff works
 
